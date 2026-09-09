@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I'm a Builder!</title>
+    <title>AVIZAT!</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel :wght@500; 700&family=Manrope:wght@400;600&display=swap');
         :root {
-            --night: #07111f;
-            --deep-blue: #0b2440;
-            --ice: #dff8ff;
-            --cyan: #62e8ff;
-            --muted: #91b7ca;
+            --night: #616989;
+            --space: #4c536e;
+            --moon: #584a07;
+            --moon-shadow: #947a12;
+            --silver: #b9c3dc
+            --accent: #d8c77a;
         }
 
         * {
@@ -22,19 +24,22 @@
 
         body {
             min-height: 100vh;
-            color: var(--ice);
-            line-height: 1.6;
+            color: var(--moon);
+            font-family: 'Manrope', sans-serif;
             background:
-                radial-gradient(circle at 15% 20%, rgba(76, 141, 255, 0.26), transparent 28%),
-                radial-gradient(circle at 85% 75%, rgba(98, 232, 255, 0.15), transparent 30%),
-                linear-gradient(135deg, var(--night), var(--deep-blue));
+                radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.08) 0 1px, transparent 2px),
+                radial-gradient(circle at 78% 32%, rgba(255, 255, 255, 0.1)0 1px, transparent 2px),
+                radial-gradient(circle at 65% 80%, rgba(255, 255, 255, 0.08) 0 1px, transparent 2px),
+                radial-gradient(circle at 50% 25%, rgba(110, 122, 190, 0.02) transparent 35%),
+                linear-gradient(145deg, var(--night), var(--space));
+                background-size: 180px 180px, 240px 240px, 300px 300px, auto, auto;
         }
 
         header {
-            border-bottom: 1px solid rgba(98, 232, 255, 0.25);
-            background: rgba(7, 17, 31, 0.82);
+            border-bottom: 1px solid rgba(215, 208, 172, 0.15);
+            background: rgba(113, 125, 177, 0.75);
             backdrop-filter: blur(12px);
-            padding: 1.25rem 0;
+            padding: 1.25rem ;
         }
 
         nav {
@@ -42,12 +47,13 @@
             margin: 0 auto;
             padding: 0 1.5rem;
         }
+        
 
         nav h1 {
-            color: var(--cyan);
+            color: var(--accent);
             font-size: 1.35rem;
             letter-spacing: 0.08em;
-            text-shadow: 0 0 16px rgba(98, 232, 255, 0.6);
+            text-shadow: 0 0 16px rgba(216, 199, 122, 0.6);
         }
 
         .hero {
@@ -62,10 +68,10 @@
 
         .hero h2 {
             max-width: 760px;
-            color: var(--ice);
+            color: var(--moon);
             font-size: clamp(2.5rem, 8vw, 5.8rem);
             line-height: 1.05;
-            text-shadow: 0 0 28px rgba(98, 232, 255, 0.3);
+            text-shadow: 0 0 28px rgba(244, 237, 207, 0.3);
         }
 
         .hero h2::after {
@@ -74,14 +80,14 @@
             width: 90px;
             height: 4px;
             margin: 2rem auto 0;
-            background: var(--cyan);
-            box-shadow: 0 0 18px var(--cyan);
+            background: var(--accent);
+            box-shadow: 0 0 18px var(--accent);
         }
 
         .hero p {
             max-width: 600px;
             margin: 2rem auto 0;
-            color: var(--muted);
+            color: var(--silver);
             font-size: 1.15rem;
         }
     </style>
@@ -89,15 +95,25 @@
 <body>
     <header>
         <nav>
-            <h1>PIXL / BUILDER MODE</h1>
+            <h1>PIXL / ABOUT ME</h1>
         </nav>
     </header>
 
     <main>
         <section class="hero">
-            <h2>Hi, I'm building something cool.</h2>
-            <p>Ideas in motion. Pixels with purpose. Welcome to the workshop.</p>
+            <h2>Hi, I'm Avizat!. I build websites, games, hardware and software projects as well.</h2>
+            <p>Ideas in motion. Pixels with purpose. Welcome to my website.</p>
         </section>
+
+        <div class="hero"
+            <h3> MY GITHUB ACCOUNT : https://github.com/Avizat</h3>
+            <h4> my slack id: avizat</h4>
+        </div>
+        
+
     </main>
 </body>
 </html>
+
+
+
