@@ -778,13 +778,13 @@
                         <path d="M4.5 5.5h11M4.5 10h11M4.5 14.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         <path d="M2.5 5.5h.01M2.5 10h.01M2.5 14.5h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                     </svg>
-                    <h2 id="task-list-title" style="margin:0;font:inherit">Your missions</h2>
+                    <h2 id="task-list-title" style="margin:0;font:inherit">My missions</h2>
                 </div>
                 <div class="date-label" id="full-date"></div>
             </div>
 
             <form class="task-form" id="task-form">
-                <label class="sr-only" for="task-input">What needs to get done?</label>
+                <label class="sr-only" for="task-input">What needs to be finished? </label>
                 <input class="field" id="task-input" name="task" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" required>
                 <button class="add-button" type="submit">
                     <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -805,10 +805,7 @@
 
             <div class="task-list" id="task-list" aria-live="polite"></div>
 
-            <div class="workspace-footer">
-                <span>Local storage // private to this device</span>
-                <span id="progress-label">0% complete</span>
-            </div>
+        
         </section>
     </main>
 
