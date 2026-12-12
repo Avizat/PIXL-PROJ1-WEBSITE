@@ -3,117 +3,1008 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AVIZAT!</title>
+    <meta name="theme-color" content="#111214">
+    <meta name="description" content="A personal mission-control dashboard for planning your day and tracking every task.">
+    <title>AVIZAT // Mission Control ;) </title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel :wght@500; 700&family=Manrope:wght@400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
         :root {
-            --night: #616989;
-            --space: #4c536e;
-            --moon: #584a07;
-            --moon-shadow: #947a12;
-            --silver: #b9c3dc
-            --accent: #d8c77a;
+            color-scheme: dark;
+            --background: #111214;
+            --panel: #191a1d;
+            --panel-raised: #202124;
+            --line: rgba(255, 255, 255, 0.09);
+            --text: #ffffff;
+            --muted: #ffffff;
+            --red: #e44332;
+            --red-bright: #ffffff;
+            --gold: #ffffff;
+            --green: #83c7a0;
+            --mono: 'DM Mono', monospace;
+            --sans: 'Manrope', sans-serif;
         }
 
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Papyrus, fantasy;
         }
 
         body {
+            min-width: 320px;
             min-height: 100vh;
-            color: var(--moon);
-            font-family: 'Manrope', sans-serif;
+            margin: 0;
+            color: var(--text);
             background:
-                radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.08) 0 1px, transparent 2px),
-                radial-gradient(circle at 78% 32%, rgba(255, 255, 255, 0.1)0 1px, transparent 2px),
-                radial-gradient(circle at 65% 80%, rgba(255, 255, 255, 0.08) 0 1px, transparent 2px),
-                radial-gradient(circle at 50% 25%, rgba(110, 122, 190, 0.02) transparent 35%),
-                linear-gradient(145deg, var(--night), var(--space));
-                background-size: 180px 180px, 240px 240px, 300px 300px, auto, auto;
+                linear-gradient(90deg, rgba(17, 18, 20, 0.78) 0%, rgba(17, 18, 20, 0.65) 46%, rgba(17, 18, 20, 0.48) 100%),
+                linear-gradient(180deg, rgba(17, 18, 20, 0.1), rgba(17, 18, 20, 0.52)),
+                url("https://wallpapers-clan.com/wp-content/uploads/2025/01/iron-man-blue-and-red-desktop-wallpaper-preview.jpg") center 28% / cover fixed,
+                var(--background);
+            font-family: var(--sans);
         }
 
-        header {
-            border-bottom: 1px solid rgba(215, 208, 172, 0.15);
-            background: rgba(113, 125, 177, 0.75);
-            backdrop-filter: blur(12px);
-            padding: 1.25rem ;
+        button,
+        input,
+        select {
+            font: inherit;
         }
 
-        nav {
-            max-width: 1000px;
+        button {
+            color: inherit;
+        }
+
+        .shell {
+            width: min(1120px, calc(100% - 48px));
             margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-        
-
-        nav h1 {
-            color: var(--accent);
-            font-size: 1.35rem;
-            letter-spacing: 0.08em;
-            text-shadow: 0 0 16px rgba(216, 199, 122, 0.6);
         }
 
-        .hero {
-            max-width: 1000px;
-            min-height: calc(100vh - 76px);
-            margin: 0 auto;
-            padding: 7rem 1.5rem;
+        .topbar {
+            border-bottom: 1px solid var(--line);
+            background: rgba(17, 18, 20, 0.76);
+            backdrop-filter: blur(16px);
+        }
+
+        .topbar-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(239, 189, 88, 0.62);
+            color: var(--gold);
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 500;
+            transform: rotate(45deg);
+        }
+
+        .brand-mark span {
+            transform: rotate(-45deg);
+        }
+
+        .brand-name {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+
+        .brand-name span {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 400;
+            letter-spacing: 0.13em;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #ffffff;
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .status-light {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px rgba(131, 199, 160, 0.75);
+        }
+
+        main {
+            padding: 66px 0 54px;
+        }
+
+        .intro {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            margin-bottom: 38px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 17px;
+            color: var(--gold);
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 21px;
+            height: 1px;
+            content: "";
+            background: var(--gold);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(36px, 6vw, 62px);
+            font-weight: 600;
+            letter-spacing: -0.065em;
+            line-height: 1.04;
+        }
+
+        h1 span {
+            color: var(--red-bright);
+        }
+
+        .intro-copy {
+            max-width: 485px;
+            margin: 16px 0 0;
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .reactor {
+            position: relative;
+            flex: 0 0 134px;
+            width: 134px;
+            height: 134px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(239, 189, 88, 0.38);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, rgba(255, 99, 71, 0.24) 0 8%, transparent 9% 19%, rgba(239, 189, 88, 0.12) 20% 21%, transparent 22%),
+                radial-gradient(circle, rgba(228, 67, 50, 0.05), transparent 65%);
+            box-shadow: 0 0 44px rgba(228, 67, 50, 0.1), inset 0 0 22px rgba(239, 189, 88, 0.05);
+        }
+
+        .reactor::before,
+        .reactor::after {
+            position: absolute;
+            border: 1px solid rgba(255, 99, 71, 0.46);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .reactor::before {
+            inset: 12px;
+            border-style: dashed;
+            animation: rotate 35s linear infinite;
+        }
+
+        .reactor::after {
+            inset: 29px;
+            border-color: rgba(239, 189, 88, 0.55);
+        }
+
+        .reactor-core {
+            z-index: 1;
+            width: 15px;
+            height: 15px;
+            border: 2px solid #fff0bc;
+            background: var(--red-bright);
+            box-shadow: 0 0 12px var(--red-bright), 0 0 30px rgba(255, 99, 71, 0.85);
+            transform: rotate(45deg);
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 19px 22px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        .stat-number {
+            margin-top: 8px;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.05em;
+        }
+
+        .stat-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            color: var(--gold);
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+
+        .workspace {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: rgba(25, 26, 29, 0.94);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        .workspace-heading {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .workspace-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .workspace-title svg {
+            color: var(--red-bright);
+        }
+
+        .date-label {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.06em;
+            text-align: right;
+            text-transform: uppercase;
+        }
+
+        .task-form {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 10px;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .field {
+            min-width: 0;
+            height: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 5px;
+            outline: none;
+            background: #141517;
+            color: var(--text);
+            transition: border-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .field {
+            padding: 0 14px;
+        }
+
+        .field::placeholder {
+            color: #ffffff;
+        }
+
+        .field:focus {
+            border-color: rgba(255, 99, 71, 0.72);
+            box-shadow: 0 0 0 3px rgba(228, 67, 50, 0.12);
+        }
+
+        .add-button {
+            min-width: 115px;
+            height: 45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 16px;
+            border: 1px solid var(--red);
+            border-radius: 5px;
+            background: var(--red);
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: background 160ms ease, transform 160ms ease;
+        }
+
+        .add-button:hover {
+            background: #f0523e;
+        }
+
+        .add-button:active {
+            transform: translateY(1px);
+        }
+
+        .task-toolbar {
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .filters {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-button,
+        .clear-button {
+            min-height: 32px;
+            padding: 0 11px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 11px;
+            transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+        }
+
+        .filter-button:hover,
+        .clear-button:hover {
+            color: var(--text);
+        }
+
+        .filter-button[aria-pressed="true"] {
+            border-color: rgba(228, 67, 50, 0.24);
+            background: rgba(228, 67, 50, 0.1);
+            color: #ffffff;
+        }
+
+        .clear-button {
+            padding-right: 0;
+            font-family: var(--mono);
+            font-size: 10px;
+        }
+
+        .clear-button:disabled {
+            cursor: default;
+            opacity: 0.38;
+        }
+
+        .task-list {
+            min-height: 205px;
+        }
+
+        .task-row {
+            min-height: 70px;
+            display: grid;
+            grid-template-columns: 22px minmax(0, 1fr) auto 34px;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+            animation: appear 180ms ease both;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .task-check {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: var(--red);
+            cursor: pointer;
+        }
+
+        .task-copy {
+            min-width: 0;
+        }
+
+        .task-name {
+            overflow-wrap: anywhere;
+            color: #ffffff;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .task-row.is-complete .task-name {
+            color: #ffffff;
+            text-decoration: line-through;
+            text-decoration-color: #ffffff;
+        }
+
+        .task-meta {
+            margin-top: 4px;
+            color: #ffffff;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .delete-button {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background: transparent;
+            color: #ffffff;
+            cursor: pointer;
+            transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+        }
+
+        .delete-button:hover {
+            border-color: rgba(228, 67, 50, 0.22);
+            background: rgba(228, 67, 50, 0.09);
+            color: #ffffff;
+        }
+
+        .empty-state {
+            min-height: 205px;
             display: grid;
             place-content: center;
+            justify-items: center;
+            padding: 30px 20px;
+            color: var(--muted);
             text-align: center;
         }
 
-        .hero h2 {
-            max-width: 760px;
-            color: var(--moon);
-            font-size: clamp(2.5rem, 8vw, 5.8rem);
-            line-height: 1.05;
-            text-shadow: 0 0 28px rgba(244, 237, 207, 0.3);
+        .empty-symbol {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 13px;
+            border: 1px solid rgba(239, 189, 88, 0.2);
+            border-radius: 50%;
+            color: var(--gold);
+            font-family: var(--mono);
+            font-size: 18px;
         }
 
-        .hero h2::after {
-            content: "";
-            display: block;
-            width: 90px;
-            height: 4px;
-            margin: 2rem auto 0;
-            background: var(--accent);
-            box-shadow: 0 0 18px var(--accent);
+        .empty-state strong {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .hero p {
-            max-width: 600px;
-            margin: 2rem auto 0;
-            color: var(--silver);
-            font-size: 1.15rem;
+        .empty-state p {
+            margin: 6px 0 0;
+            font-size: 11px;
+        }
+
+        .workspace-footer {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 24px;
+            border-top: 1px solid var(--line);
+            color: #ffffff;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .workspace-footer span:last-child {
+            color: #ffffff;
+        }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 2;
+            max-width: min(360px, calc(100vw - 48px));
+            padding: 12px 16px;
+            border: 1px solid rgba(131, 199, 160, 0.32);
+            border-radius: 5px;
+            background: #202722;
+            color: #ffffff;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            font-size: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 180ms ease, transform 180ms ease;
+        }
+
+        .toast.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sr-only {
+            position: absolute;
+            overflow: hidden;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            border: 0;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+
+        @media (max-width: 680px) {
+            .shell {
+                width: min(100% - 32px, 520px);
+            }
+
+            .topbar-inner {
+                min-height: 68px;
+            }
+
+            .system-status {
+                font-size: 9px;
+            }
+
+            main {
+                padding: 48px 0 36px;
+            }
+
+            .intro {
+                margin-bottom: 28px;
+            }
+
+            .reactor {
+                flex-basis: 76px;
+                width: 76px;
+                height: 76px;
+            }
+
+            .reactor::before {
+                inset: 7px;
+            }
+
+            .reactor::after {
+                inset: 17px;
+            }
+
+            .reactor-core {
+                width: 9px;
+                height: 9px;
+            }
+
+            .intro-copy {
+                font-size: 12px;
+            }
+
+            .stat {
+                min-height: 78px;
+                padding: 13px;
+            }
+
+            .stat-label {
+                font-size: 8px;
+            }
+
+            .stat-number {
+                font-size: 22px;
+            }
+
+            .stat-icon {
+                display: none;
+            }
+
+            .task-form {
+                grid-template-columns: minmax(0, 1fr) auto;
+                padding: 16px;
+            }
+
+            .add-button {
+                grid-column: 2;
+                min-width: 48px;
+                height: 45px;
+                padding: 0 13px;
+                font-size: 0;
+            }
+
+            .add-button svg {
+                width: 17px;
+                height: 17px;
+            }
+
+            .workspace-heading,
+            .task-toolbar {
+                padding-right: 16px;
+                padding-left: 16px;
+            }
+
+            .task-row {
+                grid-template-columns: 20px minmax(0, 1fr) 32px;
+                gap: 10px;
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand-name {
+                font-size: 10px;
+            }
+
+            .brand-name span {
+                font-size: 8px;
+            }
+
+            .system-status {
+                gap: 6px;
+                font-size: 8px;
+                letter-spacing: 0.04em;
+            }
+
+            .intro {
+                gap: 12px;
+            }
+
+            .reactor {
+                flex-basis: 58px;
+                width: 58px;
+                height: 58px;
+            }
+
+            .intro-copy {
+                max-width: 300px;
+            }
+
+            .filter-button {
+                padding: 0 7px;
+                font-size: 10px;
+            }
+
+            .clear-button {
+                font-size: 9px;
+            }
+
+            .workspace-footer {
+                padding-right: 16px;
+                padding-left: 16px;
+                font-size: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <h1>PIXL / ABOUT ME</h1>
-        </nav>
+    <header class="topbar">
+        <div class="shell topbar-inner">
+            <a class="brand" href="#" aria-label="Avizat mission control home">
+                <span class="brand-mark" aria-hidden="true"><span>A</span></span>
+                <span class="brand-name">AVIZAT<span>TO-DO LIST</span></span>
+            </a>
+            <div class="system-status"><span class="status-light" aria-hidden="true"></span>Jarvis online</div>
+        </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <h2>Hi, I'm Avizat!. I build websites, games, hardware and software projects as well.</h2>
-            <p>Ideas in motion. Pixels with purpose. Welcome to my website.</p>
+    <main class="shell">
+        <section class="intro" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">Daily tasks // <span id="today-label"></span></p>
+                <h1 id="page-title">YOU CAN<br><span>DO IT.</span></h1>
+                <p class="intro-copy">DON'T BE LAZY! FOCUS!! SOMETIMES, YOU GOTTA RUN BEFORE YOU CAN WALK.</p>
+            </div>
+            <div class="reactor" aria-hidden="true"><span class="reactor-core"></span></div>
         </section>
 
-        <div class="hero"
-            <h3> MY GITHUB ACCOUNT : https://github.com/Avizat</h3>
-            <h4> my slack id: avizat</h4>
-        </div>
-        
+        <section class="overview" aria-label="Task overview">
+            <article class="stat">
+                <div><div class="stat-label">Your missions</div><div class="stat-number" id="total-count">00</div></div>
+                <span class="stat-icon" aria-hidden="true">01</span>
+            </article>
+            <article class="stat">
+                <div><div class="stat-label">Currently Procrastinating</div><div class="stat-number" id="active-count">00</div></div>
+                <span class="stat-icon" aria-hidden="true">02</span>
+            </article>
+            <article class="stat">
+                <div><div class="stat-label">Completed</div><div class="stat-number" id="completed-count">00</div></div>
+                <span class="stat-icon" aria-hidden="true">03</span>
+            </article>
+        </section>
 
+        <section class="workspace" aria-labelledby="task-list-title">
+            <div class="workspace-heading">
+                <div class="workspace-title">
+                    <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4.5 5.5h11M4.5 10h11M4.5 14.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M2.5 5.5h.01M2.5 10h.01M2.5 14.5h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <h2 id="task-list-title" style="margin:0;font:inherit">Your missions</h2>
+                </div>
+                <div class="date-label" id="full-date"></div>
+            </div>
+
+            <form class="task-form" id="task-form">
+                <label class="sr-only" for="task-input">What needs to get done?</label>
+                <input class="field" id="task-input" name="task" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" required>
+                <button class="add-button" type="submit">
+                    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    Add mission
+                </button>
+            </form>
+
+            <div class="task-toolbar">
+                <div class="filters" role="group" aria-label="Filter missions">
+                    <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+                    <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+                </div>
+                <button class="clear-button" id="clear-completed" type="button" disabled>Clear completed</button>
+            </div>
+
+            <div class="task-list" id="task-list" aria-live="polite"></div>
+
+            <div class="workspace-footer">
+                <span>Local storage // private to this device</span>
+                <span id="progress-label">0% complete</span>
+            </div>
+        </section>
     </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (() => {
+            const storageKey = 'avizat-mission-control-tasks';
+            const taskForm = document.querySelector('#task-form');
+            const taskInput = document.querySelector('#task-input');
+            const taskList = document.querySelector('#task-list');
+            const clearCompletedButton = document.querySelector('#clear-completed');
+            const toast = document.querySelector('#toast');
+            const filters = [...document.querySelectorAll('.filter-button')];
+            let activeFilter = 'all';
+            let toastTimer;
+            let tasks = loadTasks();
+
+            function loadTasks() {
+                try {
+                    const saved = localStorage.getItem(storageKey);
+                    if (!saved) return [];
+                    const parsed = JSON.parse(saved);
+                    if (!Array.isArray(parsed)) throw new Error('Saved task data is not a list.');
+                    return parsed.filter((task) =>
+                        task &&
+                        typeof task.id === 'string' &&
+                        typeof task.title === 'string' &&
+                        typeof task.completed === 'boolean' &&
+                        typeof task.createdAt === 'string'
+                    );
+                } catch (error) {
+                    console.error('Unable to load saved missions.', error);
+                    showToast('Saved missions could not be loaded. Check your browser storage settings.');
+                    return [];
+                }
+            }
+
+            function saveTasks() {
+                try {
+                    localStorage.setItem(storageKey, JSON.stringify(tasks));
+                } catch (error) {
+                    console.error('Unable to save missions to this browser.', error);
+                    showToast('Could not save your missions. Check browser storage settings.');
+                }
+            }
+
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                if (Number.isNaN(date.getTime())) return 'Added recently';
+                return `Added ${new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(date)}`;
+            }
+
+            function updateOverview() {
+                const completed = tasks.filter((task) => task.completed).length;
+                const active = tasks.length - completed;
+                const progress = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
+                document.querySelector('#total-count').textContent = String(tasks.length).padStart(2, '0');
+                document.querySelector('#active-count').textContent = String(active).padStart(2, '0');
+                document.querySelector('#completed-count').textContent = String(completed).padStart(2, '0');
+                document.querySelector('#progress-label').textContent = `${progress}% complete`;
+                clearCompletedButton.disabled = completed === 0;
+            }
+
+            function renderTasks() {
+                const visibleTasks = tasks.filter((task) => {
+                    if (activeFilter === 'active') return !task.completed;
+                    if (activeFilter === 'completed') return task.completed;
+                    return true;
+                });
+
+                taskList.replaceChildren();
+                if (!visibleTasks.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'empty-state';
+                    const symbol = document.createElement('span');
+                    symbol.className = 'empty-symbol';
+                    symbol.setAttribute('aria-hidden', 'true');
+                    symbol.textContent = activeFilter === 'completed' ? '✓' : '＋';
+                    const title = document.createElement('strong');
+                    const message = document.createElement('p');
+                    if (!tasks.length) {
+                        title.textContent = 'Your board is clear.';
+                        message.textContent = 'Add a mission above and make your first move.';
+                    } else if (activeFilter === 'active') {
+                        title.textContent = 'Nothing in progress.';
+                        message.textContent = 'All missions are complete. Nice work.';
+                    } else {
+                        title.textContent = 'No completed missions yet.';
+                        message.textContent = 'Finish a mission and it will show up here.';
+                    }
+                    empty.append(symbol, title, message);
+                    taskList.append(empty);
+                } else {
+                    visibleTasks.forEach((task) => taskList.append(createTaskRow(task)));
+                }
+                updateOverview();
+            }
+
+            function createTaskRow(task) {
+                const row = document.createElement('article');
+                row.className = `task-row${task.completed ? ' is-complete' : ''}`;
+
+                const checkbox = document.createElement('input');
+                checkbox.className = 'task-check';
+                checkbox.type = 'checkbox';
+                checkbox.checked = task.completed;
+                checkbox.setAttribute('aria-label', `${task.completed ? 'Reopen' : 'Complete'}: ${task.title}`);
+                checkbox.addEventListener('change', () => {
+                    task.completed = checkbox.checked;
+                    saveTasks();
+                    renderTasks();
+                    if (task.completed) showToast('Mission complete. Great work.');
+                });
+
+                const copy = document.createElement('div');
+                copy.className = 'task-copy';
+                const name = document.createElement('div');
+                name.className = 'task-name';
+                name.textContent = task.title;
+                const meta = document.createElement('div');
+                meta.className = 'task-meta';
+                meta.textContent = formatDate(task.createdAt);
+                copy.append(name, meta);
+
+                const remove = document.createElement('button');
+                remove.className = 'delete-button';
+                remove.type = 'button';
+                remove.setAttribute('aria-label', `Delete: ${task.title}`);
+                remove.innerHTML = '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 6h11M8 6V4.5h4V6m2.5 0-.6 9.5H6.1L5.5 6m3 3v4m3-4v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                remove.addEventListener('click', () => {
+                    tasks = tasks.filter((item) => item.id !== task.id);
+                    saveTasks();
+                    renderTasks();
+                });
+
+                row.append(checkbox, copy, remove);
+                return row;
+            }
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('is-visible');
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
+            }
+
+            taskForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const title = taskInput.value.trim();
+                if (!title) {
+                    taskInput.focus();
+                    return;
+                }
+                tasks.unshift({
+                    id: window.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                    title,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                });
+                saveTasks();
+                taskForm.reset();
+                activeFilter = 'all';
+                filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === activeFilter)));
+                renderTasks();
+                taskInput.focus();
+                showToast('Mission added to your board.');
+            });
+
+            filters.forEach((button) => {
+                button.addEventListener('click', () => {
+                    activeFilter = button.dataset.filter;
+                    filters.forEach((filterButton) => {
+                        filterButton.setAttribute('aria-pressed', String(filterButton === button));
+                    });
+                    renderTasks();
+                });
+            });
+
+            clearCompletedButton.addEventListener('click', () => {
+                tasks = tasks.filter((task) => !task.completed);
+                saveTasks();
+                renderTasks();
+                showToast('Completed missions cleared.');
+            });
+
+            const now = new Date();
+            document.querySelector('#today-label').textContent = new Intl.DateTimeFormat(undefined, { weekday: 'long' }).format(now);
+            document.querySelector('#full-date').textContent = new Intl.DateTimeFormat(undefined, {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            }).format(now);
+            renderTasks();
+        })();
+    </script>
 </body>
 </html>
-
-
-
